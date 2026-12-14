@@ -136,11 +136,92 @@ tip = calculate_tip(bill, percentage)
 total = bill + tip
 print(f" Bill: ${bill:.2f}\n Tip Percentage: {percentage}% \n Tip: ${tip:.2f}\n Total: ${total:.2f}")
 
-'''
+
 # 8
 def print_line(symbol, length):
     print(symbol * length)
 print_line("*", 10)
+
+# 9
+width = float(input("Enter width: "))
+height = float(input("Enter height: "))
+def calculate_area(width, height):
+    return width * height
+
+def calculate_perimeter(width, height):
+    return 2 * (width + height)
+print(f"Width: {width:.2f}")
+print(f"Height: {height:.2f}")
+print(f"Area: {calculate_area(width, height):.2f}")
+print(f"Perimeter: {calculate_perimeter(width, height):.2f}")
+
+# 10
+def to_fahrenheit(celsius):
+    return (celsius * 9 / 5) + 32
+
+for i in range(0, 101, 20):
+    print(f"{i}°C = {to_fahrenheit(i):.1f}°F")
+
+# 11
+First = int(input("Enter first number: "))
+Second = int(input("Enter second number: "))
+def bigger(a, b):
+    if a > b:
+        return a
+    else:
+        return b
+print(f" First number: {First}")
+print(f" Second number: {Second}")
+print(f" The bigger number is: {bigger(First, Second)}")
+
+# 12
+def calculate_total(price, quantity):
+    return price * quantity
+
+def main():
+    item = input("Enter item name: ")
+    price = float(input("Enter price: "))
+    quantity = int(input("Enter quantity: "))
+    total = calculate_total(price, quantity)
+    print(f"{quantity} {item} cost: ${total:.2f}")
+
+if __name__ == "__main__":
+    main()
+'''
+# Challenge
+
+PIZZA_PRICE = 11.99
+TAX_RATE = 0.0675
+
+def get_pizza_count():
+    pizzas = int(input("Enter the number of pizzas: "))
+    if pizzas < 1 or pizzas > 10:
+        print("Error: must order at least 1 pizza and no more than 10.")
+        return get_pizza_count()
+    return pizzas
+
+def calculate_subtotal(pizzas):
+    return pizzas * PIZZA_PRICE
+
+def calculate_tax(subtotal):
+    return subtotal * TAX_RATE
+
+def print_receipt(name, pizzas, subtotal, tax):
+    print(f"Receipt for {name}:")
+    print(f"Pizzas: {pizzas}")
+    print(f"Subtotal: ${subtotal:.2f}")
+    print(f"Tax: ${tax:.2f}")
+    print(f"Total: ${subtotal + tax:.2f}")
+
+def main():
+    name = input("Enter your name: ")
+    pizzas = get_pizza_count()
+    subtotal = calculate_subtotal(pizzas)
+    tax = calculate_tax(subtotal)
+    print_receipt(name, pizzas, subtotal, tax)
+
+if __name__ == "__main__":
+    main()
 
 '''
 snacks = ["chester's hot fires", "papa johns", "cheese sticks", "100 yams"]
